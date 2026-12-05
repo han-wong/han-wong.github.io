@@ -2,7 +2,7 @@
   {
     "name": "Who's That Pokémon?",
     "description": "Guess the Pokémon from its silhouette, one letter at a time. Accounts, scoring by difficulty and a hi-score list.",
-    "url": "https://pokemon-hangman.onrender.com/",
+    "url": "https://whos-that-pokemon-pied.vercel.app/",
     "code": [
       {
         "label": "Game",
@@ -18,10 +18,10 @@
       "Flask",
       "Postgres",
       "Supabase",
-      "Render"
+      "Vercel"
     ],
     "embed": false,
-    "sleeps": true
+    "sleeps": false
   },
   {
     "name": "Laundry booking bot",
