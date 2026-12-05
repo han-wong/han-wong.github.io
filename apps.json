@@ -1,12 +1,12 @@
 [
   {
-    "name": "Pokémon Hangman",
+    "name": "Who's That Pokémon?",
     "description": "Guess the Pokémon from its silhouette, one letter at a time. Accounts, scoring by difficulty and a hi-score list.",
     "url": "https://pokemon-hangman.onrender.com/",
     "code": [
       {
         "label": "Game",
-        "url": "https://github.com/han-wong/fabulous-simple-freckle"
+        "url": "https://github.com/han-wong/whos-that-pokemon"
       },
       {
         "label": "Image API",
