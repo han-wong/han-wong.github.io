@@ -217,3 +217,13 @@ a:hover { text-decoration-thickness: 2px; }
   .connector::after { right: auto; top: auto; bottom: -1px; left: -5px; border: 6px solid transparent; border-top: 9px solid var(--ink); border-bottom: 0; }
   .swap th:last-child, .swap td:last-child { padding-right: 0; }
 }
+
+/* Case card (Recent work) */
+.case { margin-top: 2rem; max-width: 46rem; background: var(--white); border: 1px solid var(--rule); border-radius: 4px; padding: 1.25rem 1.5rem; }
+.case h3 { margin: 0 0 0.5rem; font-size: 1.1rem; }
+.case p { margin: 0.5rem 0; }
+.case-status { margin: 0.9rem 0 0.4rem; line-height: 0; }
+.case-status img { height: 20px; width: auto; }
+.case-links .muted { color: var(--steel); }
+.tech-small { margin-top: 0.9rem; font-size: 0.85rem; }
+.tech-small li { background: var(--paper); }
