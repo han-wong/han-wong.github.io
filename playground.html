@@ -5,6 +5,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Playground: Han Wong</title>
+    <meta name="description" content="Apps Han Wong has built for fun: try them right on the page.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;600;700&family=JetBrains+Mono&display=swap">
@@ -26,20 +27,16 @@
     <main class="block plain">
         <div class="wrap">
             <h1>Playground</h1>
-            <p class="note">Side projects and exercises I've built for fun and to learn new things.</p>
+            <p class="note">Apps I've built for fun and to learn new things. Try them right here, or open them in a new tab.</p>
 
-            <h2>Projects</h2>
-            <ul>
-                <li><a href="https://fabulous-simple-freckle.glitch.me">Pokémon Hangman</a></li>
-                <li><a href="https://buttered-oil-vacation.glitch.me">Message Board</a></li>
-            </ul>
-
-            <h2>freeCodeCamp exercises</h2>
-            <ul>
-                <li><a href="https://typical-abundant-pluto.glitch.me/">Cat Photo App</a></li>
-                <li><a href="https://sunrise-giant-wall.glitch.me/">Cafe Menu</a></li>
-                <li><a href="https://gainful-perfect-farmhouse.glitch.me/">CSS Color Markers</a></li>
-            </ul>
+            <div class="apps" id="apps" aria-live="polite">
+                <noscript>
+                    <ul>
+                        <li><a href="https://pokemon-hangman.onrender.com/">Pokémon Hangman</a></li>
+                        <li><a href="https://laundry-dashboard-nine.vercel.app/status">Laundry booking bot</a></li>
+                    </ul>
+                </noscript>
+            </div>
         </div>
     </main>
 
@@ -52,6 +49,85 @@
             </nav>
         </div>
     </footer>
+
+    <script>
+        (function () {
+            var list = document.getElementById('apps');
+
+            function el(tag, attrs, text) {
+                var node = document.createElement(tag);
+                Object.keys(attrs || {}).forEach(function (k) { node.setAttribute(k, attrs[k]); });
+                if (text) node.textContent = text;
+                return node;
+            }
+
+            function linkOut(href, text) {
+                return el('a', { href: href, target: '_blank', rel: 'noopener' }, text);
+            }
+
+            function card(app) {
+                var article = el('article', { class: 'app' });
+                article.appendChild(el('h2', {}, app.name));
+                article.appendChild(el('p', {}, app.description));
+
+                if (app.badge) {
+                    var status = el('p', { class: 'case-status' });
+                    status.appendChild(el('img', { src: app.badge, alt: 'Live status of ' + app.name, height: '20' }));
+                    article.appendChild(status);
+                }
+
+                var tech = el('ul', { class: 'tech tech-small', 'aria-label': 'Built with' });
+                app.tech.forEach(function (t) { tech.appendChild(el('li', {}, t)); });
+                article.appendChild(tech);
+
+                var links = el('p', { class: 'app-links' });
+                links.appendChild(linkOut(app.url, 'Open full app ↗'));
+                app.code.forEach(function (c) {
+                    links.appendChild(el('span', { 'aria-hidden': 'true' }, ' · '));
+                    links.appendChild(linkOut(c.url, 'Code: ' + c.label));
+                });
+                article.appendChild(links);
+
+                if (app.embed) article.appendChild(preview(app));
+                return article;
+            }
+
+            function preview(app) {
+                var box = el('div', { class: 'preview' });
+                var start = el('button', { type: 'button', class: 'button' }, '▶ Try it here');
+                var hint = el('p', { class: 'preview-hint' },
+                    app.sleeps ? 'Runs on a free server that sleeps when idle, so the first load can take up to a minute.' : '');
+                box.appendChild(start);
+                if (app.sleeps) box.appendChild(hint);
+
+                start.addEventListener('click', function () {
+                    box.textContent = '';
+                    box.classList.add('loading');
+                    var msg = el('p', { class: 'preview-msg', role: 'status' },
+                        app.sleeps ? 'Waking up the app…' : 'Loading…');
+                    var frame = el('iframe', { src: app.url, title: app.name, loading: 'eager' });
+                    frame.addEventListener('load', function () {
+                        box.classList.remove('loading');
+                        msg.remove();
+                    });
+                    box.appendChild(msg);
+                    box.appendChild(frame);
+                    if (app.embedNote) box.after(el('p', { class: 'preview-hint' }, app.embedNote));
+                });
+                return box;
+            }
+
+            fetch('apps.json')
+                .then(function (r) { return r.json(); })
+                .then(function (apps) {
+                    list.textContent = '';
+                    apps.forEach(function (app) { list.appendChild(card(app)); });
+                })
+                .catch(function () {
+                    list.appendChild(el('p', { class: 'note' }, 'Could not load the list of apps.'));
+                });
+        })();
+    </script>
 </body>
 
 </html>

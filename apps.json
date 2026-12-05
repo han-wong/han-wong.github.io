@@ -1,0 +1,25 @@
+[
+  {
+    "name": "Pokémon Hangman",
+    "description": "Guess the Pokémon from its silhouette, one letter at a time. Accounts, scoring by difficulty and a hi-score list.",
+    "url": "https://pokemon-hangman.onrender.com/",
+    "code": [
+      { "label": "Game", "url": "https://github.com/han-wong/fabulous-simple-freckle" },
+      { "label": "Image API", "url": "https://github.com/han-wong/stone-cedar-potassium" }
+    ],
+    "tech": ["Python", "Flask", "Postgres", "Supabase", "Render"],
+    "embed": true,
+    "sleeps": true,
+    "embedNote": "Logging in only works in the full app."
+  },
+  {
+    "name": "Laundry booking bot",
+    "description": "A Python bot on GitHub Actions that keeps my building's laundry room booked. The dashboard shows how every run went.",
+    "url": "https://laundry-dashboard-nine.vercel.app/status",
+    "code": [],
+    "tech": ["Python", "GitHub Actions", "Next.js", "Vercel"],
+    "embed": true,
+    "sleeps": false,
+    "badge": "https://laundry-dashboard-nine.vercel.app/badge.svg"
+  }
+]

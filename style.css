@@ -211,6 +211,28 @@ a:hover { text-decoration-thickness: 2px; }
 .plain li { margin-bottom: 0.35rem; }
 .note { color: var(--steel); max-width: var(--measure); }
 
+/* Playground app cards */
+.apps { display: grid; gap: 1.5rem; margin-top: 2rem; }
+.app { background: var(--white); border: 1px solid var(--rule); border-radius: 4px; padding: 1.25rem 1.5rem; }
+.app h2 { margin: 0 0 0.5rem; font-size: 1.25rem; }
+.app p { margin: 0.5rem 0; }
+.app-links { margin-top: 0.9rem; }
+.preview {
+  position: relative;
+  margin-top: 1rem;
+  border: 1px dashed var(--rule);
+  border-radius: 4px;
+  background: var(--paper);
+  padding: 1.5rem;
+  text-align: center;
+}
+.preview .button { border: 0; font: inherit; font-weight: 600; cursor: pointer; }
+.preview:has(iframe) { padding: 0; border-style: solid; text-align: left; }
+.preview iframe { display: block; width: 100%; height: min(75vh, 44rem); border: 0; border-radius: 4px; background: var(--white); }
+.preview.loading iframe { visibility: hidden; }
+.preview-msg { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; color: var(--steel); }
+.preview-hint { color: var(--steel); font-size: 0.9rem; margin: 0.75rem auto 0; max-width: none; }
+
 @media (max-width: 760px) {
   .demo { grid-template-columns: 1fr; gap: 1rem; }
   .connector { width: 2px; height: 2rem; margin-left: 1.5rem; }
@@ -227,3 +249,5 @@ a:hover { text-decoration-thickness: 2px; }
 .case-links .muted { color: var(--steel); }
 .tech-small { margin-top: 0.9rem; font-size: 0.85rem; }
 .tech-small li { background: var(--paper); }
+.app .tech { padding-left: 0; }
+.app .tech li { margin-bottom: 0; }
